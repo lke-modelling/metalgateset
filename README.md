@@ -6,5 +6,6 @@
 - `model.html`：3D 模型
 - `img/`：相片及 logo
 - `tools/encrypt_files.py`：更新文件索引並重新加密
+- `MODEL_3D.md`：3D 模型交接說明
 
 設計記憶及交接說明放喺 Google Drive「!!Metal Gateset / 專頁交接」資料夾。

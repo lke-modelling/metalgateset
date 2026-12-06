@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SG8 / SG10 3D 模型</title>
+
+
+
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --plate:#f5f7fa; --line:#e4e8eb;
+  --fg:#2b3440; --muted:#6b7886; --accent:#5d7a96; --accent-soft:#eef2f6; --stage:#f5f7fa;
+  --display:-apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif,system-ui,sans-serif;
+  --body:-apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif,"PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --mono:ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+header .wrap{display:flex;align-items:center;gap:16px;min-height:52px;flex-wrap:wrap}
+header a{color:var(--muted);text-decoration:none;font-size:.9rem}
+header a:hover{color:var(--fg)}
+header b{font-weight:900}
+.top{padding-block:24px 12px}
+.eyebrow{font-family:var(--display);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:900;margin:4px 0 0;text-wrap:balance}
+.src{color:var(--muted);font-size:.85rem;margin-top:4px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;padding-block:8px 40px}
+.stage{position:relative;background:var(--stage);border:1px solid var(--line);min-height:480px;height:min(72vh,720px)}
+.stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--fg);border:1px solid var(--line);padding:4px 8px;font-size:.8rem;white-space:nowrap;transform:translate(12px,12px)}
+.views{position:absolute;left:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap}
+.hint{position:absolute;right:10px;bottom:10px;font-size:.75rem;color:var(--muted)}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+aside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);padding:14px;border-radius:8px}
+.card h2{font-size:.8rem;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:8px;font-family:var(--display);font-weight:800}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:.9rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.btn{all:unset;cursor:pointer;font-size:.8rem;padding:5px 10px;background:var(--surface);border:1px solid var(--line);color:var(--fg)}
+.btn:hover{border-color:var(--accent)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:.85rem}
+dt{color:var(--muted)} dd{margin:0;text-align:right;font-family:var(--mono);font-size:.8rem}
+.legend{display:grid;gap:4px;font-size:.82rem;max-height:260px;overflow:auto}
+.legend div{display:grid;grid-template-columns:28px 1fr;gap:6px}
+.legend b{font-family:var(--mono);color:var(--accent);font-weight:500}
+@media (max-width:860px){.main{grid-template-columns:1fr}.stage{height:62vh;min-height:380px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="index.html">← 返回主頁</a><b>立基 · 單位閘</b></div></header>
+<div class="wrap top">
+  <div class="eyebrow">3D Model · GMS Sliding Gateset</div>
+  <h1 id="title">SG-8 單位大門趟閘 3D 模型</h1>
+  <p class="src">根據施工圖 SG-EL-01/02、SG-SE-01~12、SG-DE-01~05（Rev.0，2026-04-13）及 SketchUp 模型腳本 v1.0.5 建模。單位：mm。</p>
+</div>
+<div class="wrap main">
+  <div class="stage" id="stage">
+    <div class="loading" id="loading">載入 3D 模型中…</div>
+    <div class="tip" id="tip" hidden></div>
+    <div class="views">
+      <button class="btn" data-view="front">走廊面</button>
+      <button class="btn" data-view="back">室內面</button>
+      <button class="btn" data-view="iso">斜角</button>
+      <button class="btn" data-view="top">頂部大樣</button>
+    </div>
+    <div class="hint">拖動旋轉 · 滾輪/雙指縮放 · 游標指住組件睇名稱</div>
+  </div>
+  <aside>
+    <div class="card">
+      <h2>型號</h2>
+      <div class="seg" role="group" aria-label="型號">
+        <button id="t-sg8" aria-pressed="true">SG-8</button>
+        <button id="t-sg10" aria-pressed="false">SG-10</button>
+      </div>
+      <div class="row"><label for="mirror">R 型（左右對調）</label><input type="checkbox" id="mirror"></div>
+      <div class="row"><label for="walls">顯示結構牆及樓板</label><input type="checkbox" id="walls" checked></div>
+      <div class="row"><label for="open">閘門開合</label><span id="openv" class="num">關</span></div>
+      <input type="range" id="open" min="0" max="100" value="0" aria-label="閘門開合">
+    </div>
+    <div class="card">
+      <h2>尺寸</h2>
+      <dl id="spec"></dl>
+    </div>
+    <div class="card">
+      <h2>組件圖例</h2>
+      <div class="legend">
+        <div><b>A</b>頂軌 40×40×1.2 G.M.S.</div>
+        <div><b>B</b>格柵外框 38/35×15×1.2</div>
+        <div><b>C</b>格柵條 30×15×1.2，空隙 ≤35</div>
+        <div><b>D</b>Ø20×1.2 圓管</div>
+        <div><b>E</b>側框（前，鎖邊）+ 角鐵</div>
+        <div><b>F</b>中央板 1.2 G.M.S.（591 高）</div>
+        <div><b>G</b>S.S. 拉手 Ø25×225</div>
+        <div><b>H</b>S.S. 嵌入抓手 120×60</div>
+        <div><b>J</b>加強筋 20×38×1.2</div>
+        <div><b>K/L</b>閘梃 40×40×1.2</div>
+        <div><b>M</b>底軌 40×40×1.2</div>
+        <div><b>N</b>側框（後）+ 角鐵</div>
+        <div><b>O</b>滾輪 Ø32 連軸承</div>
+        <div><b>P</b>頂導軌 46×38×1.5</div>
+        <div><b>Q</b>S.S. T 形底導軌</div>
+        <div><b>R</b>頂框蓋 1.2 G.M.S.</div>
+        <div><b>S</b>RFID 標籤</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+if(!window.THREE){document.getElementById("loading").textContent="3D 程式庫載入失敗，請重新整理頁面。";return;}
+const S=0.001;
+// ---- constants (SG-EL-01/02, script v1.0.5) ----
+const SO_W=1930,SO_H=2120,LEAF_W=968,LEAF_H=2051,LEAF_T=40,LEAF_Z=7,COVER_PROJ=35,POST_RAISE=5,SHEET=1.2;
+const TRACK_BOT=2062,TRACK_H=38,TRACK_W=46,BRKT_TOP=2117,FRAME_TOP=2114,COVER_H=80,X_E=65,X_N_LIP=25;
+const LEAF_X_CLOSED=70,OPEN_GAP=13,GUIDE_X=[65,SO_W-65],TOP_X=[65,SO_W-25];
+const PANELS=[[40,730],[1321,LEAF_H-40]],PANEL_CTR=[730,1321],NOS_D=5;
+const HANDLE_X=160,HANDLE_Z=1030,LOCK_X=75,GRAB_Z=840,ROLLER_X=160;
+const ANCHOR_TOP_X=[375,775,1175,1575],BUFFER_E_Z=[400,900,1400,1900],STOPPER_N_Z=[300,1790];
+const SPECS={
+  SG8:{label:"SG-8",wall:200,eD:105,eA:[84,42,5],nD:80,nA:[60,50,5],lo:18,cover:{top:18,bot:15},ta:{y0:-33,y1:0,up:78,size:"78×40×3"},anchor:"橫向入樑面"},
+  SG10:{label:"SG-10",wall:250,eD:155,eA:[134,42,5],nD:135,nA:[100,60,5],lo:68,cover:{top:24,bot:71},ta:{y0:-3,y1:61,up:80,size:"80×64×3"},anchor:"垂直入樑底"}
+};
+const closedX=LEAF_X_CLOSED, openX=SO_W-X_N_LIP-OPEN_GAP-LEAF_W;
+const yOf=s=>s-COVER_PROJ;
+
+// ---- three setup ----
+const stage=document.getElementById("stage");
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(35,1,0.01,50);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.target.set(0,1.05,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f94,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(2,4,5);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,0.35);fill.position.set(-3,2,-4);scene.add(fill);
+
+const M={
+  gms:new THREE.MeshStandardMaterial({color:0xdedfda,roughness:.55,metalness:.15}),
+  gmsDark:new THREE.MeshStandardMaterial({color:0xc9cbc6,roughness:.6,metalness:.15}),
+  ss:new THREE.MeshStandardMaterial({color:0xd4d6da,roughness:.3,metalness:.35}),
+  rubber:new THREE.MeshStandardMaterial({color:0x2a2a2a,roughness:.9}),
+  bolt:new THREE.MeshStandardMaterial({color:0x9a9b95,roughness:.5,metalness:.3}),
+  rfid:new THREE.MeshStandardMaterial({color:0xc8283c,roughness:.5}),
+  conc:new THREE.MeshStandardMaterial({color:0xb9b9b2,roughness:1,transparent:true,opacity:.28,depthWrite:false})
+};
+
+// helpers: model coords X (along), Y (depth, +into room), Z (up) -> three (x, y=Z, z=-Y)
+function box(g,x0,x1,y0,y1,z0,z1,mat,name){
+  const dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),dz=Math.abs(z1-z0);
+  if(dx<.01||dy<.01||dz<.01)return;
+  const m=new THREE.Mesh(new THREE.BoxGeometry(dx*S,dz*S,dy*S),mat||M.gms);
+  m.position.set((x0+x1)/2*S,(z0+z1)/2*S,-(y0+y1)/2*S);m.userData.name=name;g.add(m);return m;
+}
+function cyl(g,[X,Y,Z],axis,dia,len,mat,name,segs){
+  const m=new THREE.Mesh(new THREE.CylinderGeometry(dia/2*S,dia/2*S,Math.abs(len)*S,segs||20),mat||M.bolt);
+  const c=[X,Y,Z];const i={x:0,y:1,z:2}[axis];c[i]+=len/2;
+  m.position.set(c[0]*S,c[2]*S,-c[1]*S);
+  if(axis==="x")m.rotation.z=Math.PI/2;if(axis==="y")m.rotation.x=Math.PI/2;
+  m.userData.name=name;g.add(m);return m;
+}
+// axis-aligned open polyline of sheet thickness t, extruded a0..a1; map(u,v,a)->[X,Y,Z]
+function strip(g,path,t,a0,a1,map,mat,name){
+  for(let k=0;k<path.length-1;k++){
+    const [u1,v1]=path[k],[u2,v2]=path[k+1];
+    let ua=Math.min(u1,u2),ub=Math.max(u1,u2),va=Math.min(v1,v2),vb=Math.max(v1,v2);
+    if(ua===ub){ua-=t/2;ub+=t/2;va-=t/2;vb+=t/2;}else{va-=t/2;vb+=t/2;ua-=t/2;ub+=t/2;}
+    const p=map(ua,va,a0),q=map(ub,vb,a1);
+    box(g,p[0],q[0],p[1],q[1],p[2],q[2],mat,name);
+  }
+}
+
+let root,leaf,refG,spec;
+function build(key){
+  if(root){scene.remove(root);root.traverse(o=>o.geometry&&o.geometry.dispose());}
+  spec=SPECS[key];const sp=spec;
+  root=new THREE.Group();const mirrorG=new THREE.Group();const g=new THREE.Group();
+  g.position.x=-SO_W/2*S;mirrorG.add(g);root.add(mirrorG);root.userData.mirror=mirrorG;
+  const frame=new THREE.Group();g.add(frame);
+  const d=sp.eD,lo=sp.lo;
+  // E side frame (front, lock side)
+  strip(frame,[[16,d],[X_E,d],[X_E,lo],[55,lo],[55,0],[0,0],[0,43]],SHEET,POST_RAISE,FRAME_TOP,(u,v,a)=>[u,yOf(v),a],M.gms,`E 側框（前）1.2 G.M.S. ${X_E}×${d}`);
+  { const [la,lb,lt]=sp.eA,n=`E1 角鐵 ${la}×${lb}×${lt}`;
+    box(frame,SHEET,SHEET+lt,yOf(d-la),yOf(d-SHEET),POST_RAISE,FRAME_TOP,M.gmsDark,n);
+    box(frame,SHEET,SHEET+lb,yOf(d-SHEET-lt),yOf(d-SHEET),POST_RAISE,FRAME_TOP,M.gmsDark,n); }
+  BUFFER_E_Z.forEach(z=>cyl(frame,[X_E,yOf(lo+LEAF_T/2),z],"x",21,5,M.rubber,"橡膠蘑菇緩衝器 Ø21"));
+  const sc=lo+LEAF_T/2;
+  box(frame,X_E,X_E+2,yOf(sc-13.5),yOf(sc+13.5),HANDLE_Z+LEAF_Z-70,HANDLE_Z+LEAF_Z+70,M.ss,"S.S. 鎖扣板 27×140×2");
+  // N side frame (rear)
+  const nd=sp.nD;
+  strip(frame,[[64,nd],[0,nd],[0,0],[X_N_LIP,0],[X_N_LIP,43]],SHEET,POST_RAISE,FRAME_TOP,(u,v,a)=>[SO_W-u,yOf(v),a],M.gms,`N 側框（後）1.2 G.M.S. 64×${nd}`);
+  { const [la,lb,lt]=sp.nA,n=`N1 角鐵 ${la}×${lb}×${lt}`;
+    box(frame,SO_W-SHEET-lt,SO_W-SHEET,yOf(nd-la),yOf(nd-SHEET),POST_RAISE,FRAME_TOP,M.gmsDark,n);
+    box(frame,SO_W-SHEET-lb,SO_W-SHEET,yOf(nd-SHEET-lt),yOf(nd-SHEET),POST_RAISE,FRAME_TOP,M.gmsDark,n); }
+  const r0=lo<43?X_N_LIP:SHEET;
+  STOPPER_N_Z.forEach(z=>cyl(frame,[SO_W-r0,yOf(lo+LEAF_T/2),z],"x",25,-(X_N_LIP+OPEN_GAP-r0),M.rubber,"橡膠門擋 Ø25"));
+  // Head
+  const yc=yOf(lo+LEAF_T/2),hw=TRACK_W/2,bt=TRACK_BOT+TRACK_H;
+  strip(frame,[[yc-8.5,TRACK_BOT],[yc-hw,TRACK_BOT],[yc-hw,bt],[yc+hw,bt],[yc+hw,TRACK_BOT],[yc+8.5,TRACK_BOT]],1.5,TOP_X[0],TOP_X[1],(u,v,a)=>[a,u,v],M.gmsDark,"P 頂導軌 46×38×1.5 G.M.S.");
+  ANCHOR_TOP_X.forEach(ax=>strip(frame,[[yc-20,BRKT_TOP],[yc-20,bt],[yc+20,bt],[yc+20,BRKT_TOP]],3,ax-12.5,ax+12.5,(u,v,a)=>[a,u,v],M.gmsDark,"P1 U 形碼 40×25×3"));
+  { const ta=sp.ta,b=BRKT_TOP,n=`P2 頂角鐵 ${ta.size}`;
+    if(ta.y1<=0){box(frame,TOP_X[0],TOP_X[1],ta.y0,0,b,b+3,M.gmsDark,n);box(frame,TOP_X[0],TOP_X[1],-3,0,b,b+ta.up,M.gmsDark,n);}
+    else{box(frame,TOP_X[0],TOP_X[1],-3,ta.y1,b,b+3,M.gmsDark,n);box(frame,TOP_X[0],TOP_X[1],-3,0,b,b+ta.up,M.gmsDark,n);} }
+  { const c=sp.cover,z0=FRAME_TOP,z1=FRAME_TOP+COVER_H,yo=-COVER_PROJ;
+    strip(frame,[[yo+c.top,z1],[yo,z1],[yo,z0],[yo+c.bot,z0]],SHEET,0,SO_W,(u,v,a)=>[a,u,v],M.gms,`R 頂框蓋 1.2 G.M.S. ${c.top}/${COVER_H}/${c.bot}`); }
+  // Q bottom guide
+  strip(frame,[[yc-23,0],[yc-6,0],[yc-6,15],[yc+6,15],[yc+6,0],[yc+23,0]],SHEET,GUIDE_X[0],GUIDE_X[1],(u,v,a)=>[a,u,v+SHEET/2],M.ss,"Q S.S. T 形底導軌 46×15");
+
+  // Leaf
+  leaf=new THREE.Group();g.add(leaf);
+  const w=LEAF_W,h=LEAF_H,L=leaf;
+  box(L,0,w,0,40,h-40,h,M.gms,"A 頂軌 40×40×1.2");
+  box(L,0,w,0,40,0,40,M.gms,"M 底軌 40×40×1.2");
+  box(L,0,40,0,40,40,h-40,M.gms,"K 閘梃（前）40×40×1.2");
+  box(L,w-40,w,0,40,40,h-40,M.gms,"L 閘梃（後）40×40×1.2");
+  const xd=[];for(let i=1;i<=NOS_D;i++)xd.push(55+(w-110)*i/(NOS_D+1));
+  PANELS.forEach(([z0,z1])=>{
+    box(L,40,55,1,39,z0,z1,M.gms,"B1 格柵外框（直）38×15");box(L,w-55,w-40,1,39,z0,z1,M.gms,"B1 格柵外框（直）38×15");
+    box(L,55,w-55,2.5,37.5,z0,z0+15,M.gms,"B2 格柵外框（橫）35×15");box(L,55,w-55,2.5,37.5,z1-15,z1,M.gms,"B2 格柵外框（橫）35×15");
+    const zb=z0+15,zt=z1-15,n=Math.ceil((zt-zb-35)/50),gap=(zt-zb-15*n)/(n+1);
+    for(let i=0;i<n;i++){const zz=zb+gap*(i+1)+15*i;box(L,55,w-55,5,35,zz,zz+15,M.gms,"C 格柵條 30×15×1.2");}
+    xd.forEach(x=>cyl(L,[x,20,z0],"z",20,z1-z0,M.gmsDark,"D Ø20×1.2 圓管",14));
+  });
+  const [c0,c1]=PANEL_CTR;
+  box(L,40,w-40,0,SHEET,c0,c1,M.gms,"F 中央板 1.2 G.M.S.（591 高）");
+  box(L,40,w-40,0,39,c0,c0+SHEET,M.gms,"F 中央板 1.2 G.M.S.");box(L,40,w-40,0,39,c1-SHEET,c1,M.gms,"F 中央板 1.2 G.M.S.");
+  xd.forEach(x=>box(L,x-18.5,x+18.5,SHEET,16.2,c0+SHEET,c1-SHEET,M.gmsDark,"J 加強筋 20×38×1.2"));
+  // hardware
+  cyl(L,[HANDLE_X,-50.5,HANDLE_Z-112.5],"z",25,225,M.ss,"G S.S. 拉手 Ø25×225");
+  [-82.5,82.5].forEach(dz=>{cyl(L,[HANDLE_X,0,HANDLE_Z+dz],"y",16,-40,M.ss,"G1 拉手腳 Ø16");cyl(L,[HANDLE_X,0,HANDLE_Z+dz],"y",40,-4,M.ss,"G2 底座 Ø40×4");});
+  box(L,LOCK_X-30,LOCK_X+30,4,36,HANDLE_Z-87.5,HANDLE_Z+87.5,M.bolt,"重型插芯趟閘鎖 60×175");
+  cyl(L,[LOCK_X,0,HANDLE_Z],"y",75,-4,M.ss,"鎖芯蓋 Ø75（走廊面）",32);
+  cyl(L,[LOCK_X,LEAF_T,HANDLE_Z],"y",75,13,M.ss,"拇指旋鈕 Ø75（室內面）",32);
+  box(L,70,130,LEAF_T-12.5,LEAF_T+.8,GRAB_Z-60,GRAB_Z+60,M.ss,"H S.S. 嵌入抓手 120×60");
+  const zc=TRACK_BOT+1.5+16-LEAF_Z;
+  [ROLLER_X,w-ROLLER_X].forEach(rx=>{
+    [1,24].forEach(y0=>cyl(L,[rx,y0,zc],"y",32,15,M.bolt,"O 鋼滾輪 Ø32 連軸承",24));
+    cyl(L,[rx,LEAF_T/2,h],"z",9.5,zc-h,M.bolt,"O2 滾輪桿 Ø9.5",12);
+    cyl(L,[rx,LEAF_T/2,h],"z",16,8,M.bolt,"O3 六角螺母 M10",6);
+  });
+  box(L,w-330,w-270,LEAF_T,LEAF_T+2,h-32,h-12,M.rfid,"S RFID 標籤");
+  leaf.userData.y=yOf(lo);
+
+  // reference structure
+  refG=new THREE.Group();g.add(refG);
+  const wt=sp.wall;
+  box(refG,-300,0,0,wt,0,SO_H+400,M.conc,"結構牆（鎖邊）");
+  box(refG,SO_W,SO_W+300,0,wt,0,SO_H+400,M.conc,"結構牆（後邊）");
+  box(refG,0,SO_W,0,wt,SO_H,SO_H+400,M.conc,"樑");
+  box(refG,-300,SO_W+300,-600,wt+300,-150,0,M.conc,"樓板");
+  refG.visible=document.getElementById("walls").checked;
+
+  scene.add(root);
+  applyMirror();setOpen(+document.getElementById("open").value);
+  renderSpec();
+  document.getElementById("title").textContent=`${sp.label}${document.getElementById("mirror").checked?"R":""} 單位大門趟閘 3D 模型`;
+}
+function setOpen(p){
+  const lx=closedX+(openX-closedX)*p/100;
+  leaf.position.set(lx*S,LEAF_Z*S,-leaf.userData.y*S);
+  document.getElementById("openv").textContent=p===0?"關":p===100?"全開":p+"%";
+}
+function applyMirror(){root.userData.mirror.scale.x=document.getElementById("mirror").checked?-1:1;}
+function renderSpec(){
+  const sp=spec;
+  const rows=[["結構開口 S.O.","1930 × 2120"],["閘身","968 × 2051 × 40"],["閘底離地","7"],["牆厚",sp.wall],
+    ["前側框深度",sp.eD],["前側框角鐵",sp.eA.join("×")],["後側框深度",sp.nD],["後側框角鐵",sp.nA.join("×")],
+    ["頂角鐵",sp.ta.size],["頂部錨栓",sp.anchor],["全開淨通道",openX-X_E]];
+  document.getElementById("spec").innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
+}
+
+// camera views
+function view(v){
+  const t=new THREE.Vector3(0,1.05,0),p={front:[0,1.15,4.4],back:[0,1.15,-4.4],iso:[2.6,1.9,3.4],top:[1.3,2.6,0.9]}[v];
+  if(v==="top")t.set(0.6,2.05,0);
+  camera.position.set(...p);controls.target.copy(t);controls.update();
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>view(b.dataset.view)));
+
+// controls
+function setType(k){
+  document.getElementById("t-sg8").setAttribute("aria-pressed",k==="SG8");
+  document.getElementById("t-sg10").setAttribute("aria-pressed",k==="SG10");
+  build(k);
+}
+document.getElementById("t-sg8").onclick=()=>setType("SG8");
+document.getElementById("t-sg10").onclick=()=>setType("SG10");
+document.getElementById("mirror").onchange=()=>{applyMirror();document.getElementById("title").textContent=`${spec.label}${document.getElementById("mirror").checked?"R":""} 單位大門趟閘 3D 模型`;};
+document.getElementById("walls").onchange=e=>{refG.visible=e.target.checked;};
+document.getElementById("open").oninput=e=>setOpen(+e.target.value);
+
+// hover names
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2(),tip=document.getElementById("tip");
+renderer.domElement.addEventListener("pointermove",e=>{
+  const r=renderer.domElement.getBoundingClientRect();
+  ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ptr,camera);
+  const hit=ray.intersectObjects(root.children,true).find(i=>i.object.visible&&i.object.parent.visible&&i.object.material!==M.conc);
+  if(hit&&hit.object.userData.name){tip.hidden=false;tip.textContent=hit.object.userData.name;tip.style.left=(e.clientX-r.left)+"px";tip.style.top=(e.clientY-r.top)+"px";}
+  else tip.hidden=true;
+});
+renderer.domElement.addEventListener("pointerleave",()=>tip.hidden=true);
+
+// theme background
+function bg(){scene.background=new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue("--stage").trim()||"#e9edef");}
+try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",bg);}catch(e){}
+new MutationObserver(bg).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage);
+bg();build("SG8");view("iso");resize();
+document.getElementById("loading").remove();
+(function loop(){controls.update();renderer.render(scene,camera);requestAnimationFrame(loop);})();
+})();
+</script>
+</body>
+</html>

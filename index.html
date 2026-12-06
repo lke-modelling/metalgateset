@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Metal Gateset 單位鐵閘 專案</title>
+
+<style>
+/* Style after the Figma reference: white, company logo indigo #2A1B6A with black and grey, logo mark in header, grey #717171 text, #F5F7FA bands, rounded cards.
+   VOICE: quiet, small type, guided. IDEA: an engineer's annotated file sheet. PICTURE: line-drawn gate elevation with numbered callouts.
+   COLOUR: black ink on white, one teal accent with a pale tint, red only for open items. TYPE: Noto Serif TC titles, Noto Sans TC 15px body.
+   LAYOUT: 960px column; hero drawing + guide cards; each section opens with an icon and a one-line "睇咩" hint */
+:root{color-scheme:light;--bg:#ffffff;--ink:#2b3440;--mut:#6b7886;--line:#e3e8ee;--rule:#c5d0db;--acc:#5d7a96;--acc2:#4a6580;--sec:#5d7a96;--tint:#eef2f6;--red:#c8553d;--soft:#f5f7fa}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif,system-ui,sans-serif;overflow-x:clip}
+.page{max-width:960px;margin:0 auto;padding:clamp(24px,4vw,52px) max(5vw,16px) 90px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.meta{font-size:.8rem;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 16px;border-bottom:1.5px solid var(--rule);padding-bottom:8px}
+h1{font:900 clamp(28px,4.4vw,38px)/1.12 -apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif;margin:16px 0 6px}
+.sum{margin:0;color:var(--mut);max-width:44em}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:22px;align-items:start}
+.draw{border:1px solid var(--line);background:var(--soft);padding:10px}
+.draw svg{display:block;width:100%;height:auto}
+.draw figcaption{font-size:.75rem;color:var(--mut);padding:4px 2px 0}
+.guide h3{font-size:.8rem;color:var(--acc);margin:0 0 8px;display:flex;gap:6px;align-items:center;font-weight:700}
+.cards{display:grid;gap:8px}
+.card{display:grid;grid-template-columns:38px 1fr 20px;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover,.card:focus-visible{border-color:var(--acc);background:var(--tint);outline:none}
+.card .b{width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--acc);display:grid;place-items:center}
+.card b{display:block;font-size:.92rem}.card small{color:var(--mut);font-size:.78rem}
+.card>.ic{color:var(--mut)}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kp div{border-top:2px solid var(--rule);padding-top:4px}.kp b{font:600 22px/1.2 -apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif;display:block}.kp span{font-size:.75rem;color:var(--mut)}
+section{margin-top:52px}
+.sh{display:flex;gap:12px;align-items:flex-start;border-top:1px solid var(--line);padding-top:14px;margin-bottom:12px}
+.sh .b{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--acc);color:var(--acc);display:grid;place-items:center;flex:none}
+.sh h2{font:600 20px/1.3 -apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif;margin:0}
+.sh p{margin:2px 0 0;font-size:.82rem;color:var(--mut)}
+.flow{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(7,1fr);position:relative}
+.flow::before{content:"";position:absolute;left:7%;right:7%;top:19px;border-top:1.5px dashed var(--line)}
+.flow li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative;font-size:.8rem}
+.flow .dot{width:40px;height:40px;border-radius:50%;background:var(--bg);border:1.5px solid var(--rule);display:grid;place-items:center}
+.flow li.now .dot{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.flow em{font-style:normal;font-size:.72rem;color:var(--acc);line-height:1.3}
+.flow em::before{content:"▲ "}
+.strip{display:flex;height:26px;margin:10px 0 2px;gap:2px}
+.strip div{position:relative;background:var(--soft);border:1px solid var(--line)}
+.strip i{position:absolute;inset:0 auto 0 0;background:var(--acc);opacity:.75}
+.lg{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:.74rem;color:var(--mut)}
+.lg span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:4px;background:var(--c)}
+table{border-collapse:collapse;width:100%;font-size:.86rem;margin-top:8px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;border-bottom:1.5px solid var(--rule);font-size:.76rem;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-top:1.5px solid var(--rule);border-bottom:0}
+.st{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;white-space:nowrap}.st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{border:1px solid var(--line);padding:14px 16px}
+.panel h3{display:flex;gap:8px;align-items:center;font-size:.95rem;margin:0 0 6px}
+.panel h3 .ic{color:var(--acc)}
+ol{padding-left:1.3em;margin:4px 0;font-size:.88rem}li{margin:2px 0}
+.next{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;background:var(--tint);font-size:.85rem}
+.next .ic{color:var(--acc);margin-top:2px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.cats button{font:inherit;font-size:.8rem;padding:6px 11px;min-height:36px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.cats button b{color:var(--acc);margin-left:4px}
+.cats button[aria-pressed=true]{background:var(--tint);color:var(--ink);border-color:var(--acc)}.cats button[aria-pressed=true] b{color:var(--acc)}
+.tl{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--rule)}
+.tl li{position:relative;padding:14px 12px 0 0;font-size:.84rem}
+.tl li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--c)}
+.tl time{display:block;font-size:.74rem;color:var(--mut)}.tl b{color:var(--c);font-size:.78rem}
+.sup{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.sup div{border:1px solid var(--line);padding:10px 12px;display:grid;grid-template-columns:22px 1fr;gap:2px 8px;font-size:.82rem}
+.sup .ic{color:var(--acc);grid-row:span 3;width:18px}.sup b{font-size:.86rem}.sup span{color:var(--mut)}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:8px}
+.folders button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;padding:9px 10px;border:1px solid var(--line);font-size:.8rem;min-height:24px}
+.folders button .ic{color:var(--acc)}.folders button small{margin-left:auto;color:var(--mut)}
+.folders button[aria-pressed=true]{border-color:var(--acc);background:var(--tint)}
+.folders button:focus-visible,.card:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.find{display:flex;gap:10px;align-items:center;margin:10px 0 0;border:1.5px solid var(--rule);padding:0 10px}
+.find .ic{color:var(--mut)}
+.find input{flex:1;font:inherit;font-size:16px;padding:9px 0;border:0;background:none;color:var(--ink);outline:none}
+.find span{font-size:.78rem;color:var(--mut);white-space:nowrap}
+.ft{display:inline-block;font-size:.65rem;font-weight:700;padding:1px 5px;margin-right:6px;border:1px solid currentColor;color:var(--mut);vertical-align:1px}
+.ft.pdf{color:var(--red)}.ft.doc{color:#4a6580}.ft.xls{color:#2e7d32}
+a{color:var(--ink);text-underline-offset:2px}a:hover{color:var(--acc)}
+.top{position:fixed;right:16px;bottom:16px;width:44px;height:44px;border-radius:50%;background:var(--soft);border:1px solid var(--rule);color:var(--ink);display:grid;place-items:center}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.gal figure{margin:0;border:1px solid var(--line);background:var(--soft)}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{padding:8px 10px;font-size:.78rem;color:var(--mut)}.gal figcaption b{display:block;color:var(--ink);font-size:.86rem}
+.more,.m3d{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;padding:11px 14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.88rem}
+.more:hover,.m3d:hover{border-color:var(--acc);background:var(--tint);color:var(--ink)}
+.more .ic,.m3d>.ic{color:var(--acc)}
+.herol .m3d{margin-top:12px}
+@media(min-width:901px){.hero{align-items:stretch}.herol{display:flex;flex-direction:column}.herol .draw{flex:1;display:flex;align-items:center}}
+.m3d{padding:16px;background:var(--tint);border-color:var(--acc)}
+.m3d .mi{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--acc);display:grid;place-items:center;color:var(--acc)}
+.m3d b{display:block}.m3d small{color:var(--mut);font-size:.78rem}
+@media(max-width:760px){.gal{grid-template-columns:1fr 1fr}}
+
+h1{font-weight:700;letter-spacing:-.01em}h1 em{font-style:normal;color:var(--acc)}
+.sh h2{font-weight:600}.kp b{font-weight:700;color:var(--acc2)}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:14px;border-bottom:2px solid var(--acc)}
+.brand img{width:52px;height:auto}.brand b{display:block;font-size:1.05rem;letter-spacing:.04em}.brand div span{display:block;font:700 .72rem -apple-system,BlinkMacSystemFont,"PingFang TC","Helvetica Neue","Microsoft JhengHei",Arial,sans-serif;letter-spacing:.02em}
+.brand small{margin-left:auto;color:var(--mut);font-size:.78rem}
+@media(max-width:600px){.brand small{margin-left:0;width:100%}}
+.card,.panel,.draw,.gal figure,.sup div,.folders button,.more,.m3d,.cats button,.find,.next,.strip div{border-radius:8px}
+.card{box-shadow:0 1px 2px rgba(38,50,56,.06)}.card:hover{box-shadow:0 6px 18px rgba(38,50,56,.10)}
+.card .b,.sh .b,.m3d .mi{border-radius:8px;border:0;background:var(--tint);color:var(--acc)}
+.sh .b{color:var(--sec)}
+.flow .dot{border-color:var(--rule);color:var(--ink)}
+.flow li.now .dot{background:var(--acc);color:#fff;border-color:var(--acc)}
+.strip i{background:var(--sec);opacity:1}
+.draw{background:var(--soft);border:0}
+.gal figure{overflow:hidden;border:0;background:var(--soft)}
+.m3d{background:var(--acc);border-color:var(--acc);color:#fff}.m3d small{color:#dfe5f2}.m3d>.ic{color:#fff}.m3d .mi{background:rgba(255,255,255,.18);color:#fff}
+.m3d:hover{background:#4a6580;color:#fff}
+.band{background:var(--soft);margin:52px calc(50% - 50vw) 0;padding:8px calc(50vw - 50%) 40px}
+.band>section{margin-top:40px}
+.top{background:var(--acc);color:#fff;border:0;box-shadow:0 4px 12px rgba(93,122,150,.30)}
+.page{padding-bottom:0}
+footer.ft2{background:#eef2f6;color:#5d7a96;margin:60px calc(50% - 50vw) 0;padding:28px calc(50vw - 50%);font-size:.82rem;display:flex;flex-wrap:wrap;gap:6px 24px}
+footer.ft2 b{color:#2b3440}
+.mbtns{display:grid;gap:10px}
+.mbtns summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:38px 1fr 20px;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.mbtns summary::-webkit-details-marker{display:none}
+.mbtns summary:hover,.mbtns summary:focus-visible{border-color:var(--acc);background:var(--tint);outline:none}
+.mbtns summary .b{width:38px;height:38px;border-radius:8px;background:var(--tint);color:var(--acc);display:grid;place-items:center}
+.mbtns summary b{display:block;font-size:.92rem}.mbtns summary small{color:var(--mut);font-size:.78rem}
+.mbtns .chev{color:var(--mut);transition:transform .2s}.mbtns details[open] .chev{transform:rotate(180deg)}
+.dbody{padding:14px 2px 6px}
+@media(prefers-reduced-motion:reduce){.mbtns .chev{transition:none}}
+.side{align-self:stretch;display:flex;flex-direction:column;gap:16px}
+.hphoto{margin:0;border-radius:8px;overflow:hidden;background:var(--soft);flex:1;display:flex;flex-direction:column;min-height:220px}
+.hphoto img{display:block;width:100%;flex:1;min-height:0;object-fit:cover}
+.hphoto figcaption{padding:8px 12px;font-size:.78rem;color:var(--mut)}
+.side .kp{grid-template-columns:repeat(4,1fr);gap:12px;margin:0}.side .kp b{font-size:24px}
+.mini{display:grid;gap:5px;font-size:.76rem}
+.mini div{display:grid;grid-template-columns:5.5em 1fr 3em;gap:8px;align-items:center}
+.mini span{color:var(--mut)}.mini i{display:block;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
+.mini i b{position:absolute;inset:0 auto 0 0;background:var(--sec);border-radius:3px}.mini em{font-style:normal;text-align:right;color:var(--mut)}
+.guide{margin-top:28px}
+.guide .cards{grid-template-columns:repeat(6,minmax(0,1fr))}
+.guide .card{grid-template-columns:1fr;gap:6px;align-content:start;padding:14px}
+.guide .card>.ic{display:none}
+@media(max-width:900px){.guide .cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.guide .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scroll{overflow-x:auto}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.sup{grid-template-columns:1fr 1fr}.flow{grid-template-columns:repeat(4,1fr);row-gap:16px}.flow::before{display:none}.tl{grid-template-columns:1fr 1fr;row-gap:16px}}
+@media(max-width:600px){.kp{grid-template-columns:1fr 1fr}.sup{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0 2px 6em;text-align:left}.stack td::before{content:attr(data-l);float:left;width:5.5em;margin-left:-6em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.top,.find,.folders,.cats,.guide{display:none}}
+.lock{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:18px;border:1px solid var(--line);border-radius:8px;background:var(--soft);max-width:460px}.lock .ic{width:20px;height:20px;color:var(--acc)}.lock input{flex:1;min-width:140px;padding:9px 12px;border:1px solid var(--rule);border-radius:6px;font:inherit;background:#fff;color:var(--ink)}.lock button{padding:9px 18px;border:0;border-radius:6px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}.lock button:hover{background:var(--acc2)}#pwm{width:100%;color:var(--red);font-size:.8rem}#pwm:empty{display:none}
+[hidden]{display:none!important}
+</style></head><body><div class="page" id="home">
+<header class="brand"><img src="img/logo.png" alt="立基恒利工程 logo" width="52" height="54"><div><b>立基恒利工程有限公司</b><span>LAP KEI LEADER ENGINEERING CO. LIMITED</span></div><small>單位大門趟閘 SG-8 / SG-10 · 更新：2026-12-05</small></header>
+<h1><em>Metal Gateset</em> 單位鐵閘 專案</h1>
+
+<div class="hero">
+<div class="herol"><figure class="draw" style="margin:0">
+<svg viewBox="0 0 440 400" role="img" aria-label="趟閘立面圖及組件編號">
+<g fill="none" stroke="currentColor" stroke-width="1.2">
+<rect x="40" y="18" width="200" height="12"/><circle cx="85" cy="30" r="5"/><circle cx="195" cy="30" r="5"/>
+<rect x="48" y="36" width="184" height="334"/>
+<rect x="58" y="46" width="164" height="118"/>
+<path d="M58 60h164M58 74h164M58 88h164M58 102h164M58 116h164M58 130h164M58 144h164M58 158h164" stroke-width="2"/>
+<rect x="58" y="168" width="164" height="86" fill="var(--soft)"/>
+<rect x="58" y="258" width="164" height="102"/>
+<path d="M60 270h160M60 282h160M60 294h160M60 306h160M60 318h160M60 330h160M60 342h160M60 354h160" stroke-width="1.8"/>
+<rect x="72" y="186" width="5" height="54" rx="2.5" fill="currentColor"/>
+<circle cx="96" cy="200" r="5"/><path d="M40 376h200" stroke-width="3"/>
+<path d="M22 36v334M18 36h8M18 370h8" stroke="var(--mut)" stroke-width=".8"/>
+</g>
+<text x="16" y="210" font-size="10" fill="var(--mut)" transform="rotate(-90 16 210)" text-anchor="middle">2060</text>
+<g stroke="var(--acc)" stroke-width=".9" fill="none"><path d="M195 24h65"/><path d="M222 100h38"/><path d="M96 200l30-28h134"/><path d="M222 220h38"/><path d="M77 230l40 30h143"/><path d="M222 320h38"/><path d="M240 376h20"/></g>
+<g font-size="11.5" fill="currentColor">
+<g fill="var(--acc)"><circle cx="270" cy="24" r="8"/><circle cx="270" cy="100" r="8"/><circle cx="270" cy="172" r="8"/><circle cx="270" cy="220" r="8"/><circle cx="270" cy="260" r="8"/><circle cx="270" cy="320" r="8"/><circle cx="270" cy="376" r="8"/></g>
+<g fill="var(--bg)" font-size="10" text-anchor="middle" font-weight="700"><text x="270" y="28">1</text><text x="270" y="104">2</text><text x="270" y="176">3</text><text x="270" y="224">4</text><text x="270" y="264">5</text><text x="270" y="324">6</text><text x="270" y="380">7</text></g>
+<text x="284" y="22" font-weight="700">頂軌 + 滾輪</text><text x="284" y="36" fill="var(--mut)" font-size="10">40×40 G.M.S.，開閘力 ≤35N</text>
+<text x="284" y="98" font-weight="700">上格柵</text><text x="284" y="112" fill="var(--mut)" font-size="10">30×15 方通，空隙 ≤35</text>
+<text x="284" y="170" font-weight="700">插芯趟閘鎖</text><text x="284" y="184" fill="var(--mut)" font-size="10">BS 5872，12,810 組牙花</text>
+<text x="284" y="218" font-weight="700">中央板</text><text x="284" y="232" fill="var(--mut)" font-size="10">1.2mm 鍍鋅鋼 + 加強筋</text>
+<text x="284" y="258" font-weight="700">S.S. 304 拉手</text><text x="284" y="272" fill="var(--mut)" font-size="10">離地 1030</text>
+<text x="284" y="318" font-weight="700">下格柵</text><text x="284" y="332" fill="var(--mut)" font-size="10">通風</text>
+<text x="284" y="374" font-weight="700">S.S. T 形底導軌</text><text x="284" y="388" fill="var(--mut)" font-size="10">M4.2 沉頭螺絲</text>
+</g></svg>
+
+</figure><a class="m3d" href="model.html"><span class="mi"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><span><b>打開 SG-8 / SG-10 3D 模型</b></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="side"><figure class="hphoto"><img src="img/hero2.webp" alt="單位鐵閘相片"></figure><div class="kp" id="kp"></div><div class="mini" id="mini"></div></div></div>
+<nav class="guide">
+<h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>你想做咩？由呢度開始</h3>
+<div class="cards">
+<a class="card" href="#projects"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>睇項目進度</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="card" href="#files"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span><b>搵檔案</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="card" href="#photos"><span class="b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span><span><b>睇實景相片</b></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+<a class="card" href="#follow"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span><b>跟進中嘅事</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="card" href="#todo"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><span><b>待補清單</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="card" href="#tests"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>測試及供應商</b></span><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</nav>
+
+<section id="projects"><div class="sh"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><div><h2>項目進度</h2></div></div>
+<div class="strip" id="strip" role="img" aria-label="各項目完成比例"></div><div class="lg" id="lg"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>項目</th><th>承包商</th><th>年期</th><th class="n">套數</th><th class="n">已完成</th><th class="n">未完成</th><th>狀態</th></tr></thead><tbody id="pt"></tbody><tfoot id="pf"></tfoot></table></div></section>
+
+<section><div class="sh"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/></svg></span><div><h2>一條龍流程</h2></div></div>
+<ol class="flow"><li><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17 17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/></svg></span><b>度尺</b></li><li><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></span><b>設計出圖</b></li><li class=now><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg></span><b>送審批核</b><em>華樂徑、美東邨而家喺呢度</em></li><li><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V10l6 4V10l6 4V5h6v16z"/></svg></span><b>工廠生產</b></li><li><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><b>送貨地盤</b><em>古洞北生產及安裝中</em></li><li><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg></span><b>安裝</b></li><li><span class="dot"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="M9 14l2 2 4-4"/></svg></span><b>驗收</b></li></ol></section>
+
+
+<div class="band"><section id="photos"><div class="sh"><span class="b"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></span><div><h2>實景相片</h2></div></div>
+<div class="gal"><figure><img src="img/p1.webp" alt="格柵細部：30×15 方通格柵及側框" loading="lazy"><figcaption><b>格柵細部</b></figcaption></figure><figure><img src="img/p0.webp" alt="地盤安裝：2025-12-02 安裝隊現場施工" loading="lazy"><figcaption><b>地盤安裝</b></figcaption></figure><figure><img src="img/p3.webp" alt="物料樣板板：新福港物料呈交用，全套組件及配件" loading="lazy"><figcaption><b>物料樣板板</b></figcaption></figure><figure><img src="img/p10.webp" alt="室內面五金：拇指旋鈕、Ø75 圓邊膠件、嵌入抓手" loading="lazy"><figcaption><b>室內面五金</b></figcaption></figure><figure><img src="img/p17.webp" alt="側框型材：1.2mm G.M.S. 屈製成形截面" loading="lazy"><figcaption><b>側框型材</b></figcaption></figure><figure><img src="img/p29.webp" alt="現場度尺：頂導軌及滾輪位置核對" loading="lazy"><figcaption><b>現場度尺</b></figcaption></figure></div>
+<a class="more" href="https://photos.google.com/share/AF1QipNYvJmTrU9-1wX4xvFY4GBmZyA5kBsMGmdsaOUvNg9qQ1iyn37qRPzdh0EXQ9JDEA?key=dkh4NDJ3Vi1ibnE1SWdDblBqcW9IUGxnVjZuemJ3" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>睇晒相簿 31 張相（Google 相簿）</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></section>
+
+
+</div>
+
+
+<section id="more" class="mbtns">
+<details id="follow"><summary><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg></span><span><b>跟進中事項</b></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dbody">
+<div class="two">
+<div class="panel"><h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg>薄扶林華樂徑 · 請房署確認</h3><ol id="hq"></ol>
+<div class="next"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span><b>下一步：</b>同房署開會取得書面確認，再補齊下面 16 項物料呈交。</span></div></div>
+<div class="panel"><h3><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-2v18M12 8h8v13M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 12h2M15 16h2"/></svg>美東邨 · SD-A-066 審圖意見</h3><ol id="mtl"></ol>
+<div class="next"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 13l2 2 4-4"/></svg><span><b>已處理：</b>2026-09-30 出信說明螺絲孔有塗層阻隔，毋須加密封膠。</span></div></div>
+</div></div></details>
+<details id="todo"><summary><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg></span><span><b>物料呈交待補</b></span><svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div class="dbody">
+<div class="cats" id="cats"></div>
+<div class="scroll"><table class="stack"><thead><tr><th class="n">#</th><th>類別</th><th>事項</th><th>組件</th><th>行動</th></tr></thead><tbody id="tt"></tbody></table></div></div></details>
+</section>
+
+<div class="band"><section id="tests"><div class="sh"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div><h2>Fugro 測試</h2></div></div>
+<ol class="tl" id="te"></ol>
+<div class="sh" style="margin-top:40px"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><h2>主要物料及供應商</h2><p>來源：組件及供應商清單。</p></div></div>
+<div class="sup" id="su"></div></section>
+
+</div><section id="files"><div class="sh"><span class="b"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg></span><div><h2>文件索引</h2></div></div>
+<div class="lock" id="lock"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><input id="pw" type="password" placeholder="輸入密碼" aria-label="密碼"><button type="button" id="pwb">進入</button><span id="pwm" role="alert"></span></div>
+<div id="fbody" hidden>
+<div class="folders" id="fo"></div>
+<label class="find"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><input id="q" type="search" placeholder="例如：美東邨、Fugro、施工圖" aria-label="搜尋檔案"><span id="qn"></span></label>
+<div class="scroll"><table class="stack"><thead><tr><th>檔案</th><th>說明</th><th>資料夾</th><th class="n">日期</th></tr></thead><tbody id="fl"></tbody></table></div></div></section>
+<footer class="ft2"><b>立基恒利工程有限公司</b><span>東莞立基金屬製品有限公司</span><span>資料來源：Google Drive「!!Metal Gateset」及 Metal Gateset 相簿</span><span>更新：2026-12-05</span></footer>
+</div>
+<a class="top" href="#home" aria-label="返回頂部"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+<script>{
+const D={"files": [], "todo": [["缺項", "RFID 標籤施工圖有標示，物料呈交完全無此項", "S", "確認來源指示後補交供應商、樣本及證書"], ["缺項", "門框角鐵已附中鴻鋼鐵證書，物料摘要表無對應項次", "門框角鐵", "物料表增設項次並填妥"], ["缺項", "橡膠門擋、蘑菇緩衝器、Ø21 膠蓋、2mm 尼龍墊片未列", "配件", "補列並附測試報告"], ["矛盾", "物料表第 1 項將底導軌 Q 列入 G.M.S.，圖例為 S.S.", "Q", "改列於 S.S. 項次"], ["矛盾", "錨栓：圖則 drop-in、物料表 wedge、測試報告 JAM-SF A2", "錨栓", "統一型號並更新文件"], ["不符", "內側抓手物料表 120×66，圖則 120×65", "H", "統一尺寸"], ["不符", "外側手柄物料表 225mm，圖例約 228mm", "G", "統一尺寸"], ["空白", "物料表第 2 項（G.M.S. 1.5mm）多欄空白", "P、接地耳", "填妥，引用 E237578 證書"], ["空白", "滾輪、膠塞、螺絲、手柄等證書編號從缺", "O、配件", "向供應商索取並補入"], ["筆誤", "鎖具標準 RS5872 應為 BS 5872；規格庫編號有誤", "鎖具", "更正文字"], ["筆誤", "物料表第 11 項「H6」應為 M6", "頂框螺絲", "更正文字"], ["偏差", "D-01：圓座蓋板 Ø53，MET353 為 Ø45", "拇指旋鈕蓋", "取得合約經理書面指示"], ["偏差", "D-02：證書 EN 10346，MET351 引 BS EN 10327:2004", "G.M.S. 板", "物料表加註取代關係"], ["偏差", "D-03：門框角鐵 134×42×5 / 100×60×5 配 M8，MET331 為 40×25×4 配 M6", "門框角鐵", "取得合約經理書面確認"], ["文件", "樣板相片標題寫西北九；Shopdrawing、Tender 分頁空白；日期早於 Rev.C", "全套", "重製標籤、夾入 Rev.C 15 張圖、更新封面"], ["文件", "Fugro 測試樣本取自 2024 年西北九項目", "全套", "說明同一產品，請房署確認可沿用"]], "meitung": ["各型號（SG8 / SG8R、SG10 / SG10R）要標明數量；Block 1–4 合計及顏色未列", "圖框版本要統一寫「REV. -」，圖則標題要易分辨（如 p1 of 12）", "圖紙清單（drawing list）要與實際遞交圖則核對一致", "縫隙 D 應 <10mm，毋須收口條，請刪除", "門框角鐵原設計為 40×25×4 G.M.S. 配 M6 錨栓 @500 c/c（REF/A/MET331）", "部分大樣「形狀不符」，要補尺寸及依 REF/A/MET316 加大樣", "拉手可能為節省成本刪除（待確認）", "鍍鋅鐵組件物料（面層、鎖具等）要另行呈交"], "projects": [["鑽石山 1 期", "1832", 1019, 1019, "2018–2020", "新福港", "已完成"], ["鑽石山 2 期", "1832", 2112, 2112, "2021–2023", "新福港", "已完成"], ["德田街", "2519", 495, 495, "2024–2026", "協興", "已完成"], ["西北九", "2318", 2359, 2359, "2024–2026", "新福港", "已完成"], ["古洞北", "2423", 4336, 1084, "2025–", "新福港", "進行中"], ["薄扶林華樂徑", "2506", 403, 0, "2025–", "新福港", "未開始"], ["嘉惠民道", "", 858, 0, "待定", "新福港", "未開始"], ["美東邨", "2615", 2860, 0, "待定", "中國建築", "未開始"]]},X={"hq": ["REF/A/MET 2018 版是否仍為現行版本", "四項尺寸適配（S.O. 1930/1980、閘闊 970、高 2060、淨通道 850/900）以書面接納", "D-01 圓座蓋板用 Ø53 定改回 Ø45", "D-02 EN 10346 取代 EN 10327；D-03 門框角鐵加大", "RFID 標籤來源、位置及交付程序", "西北九 2024 年 Fugro 測試報告可否沿用"], "sup": [["鍍鋅鋼板 Z275", "和利鋼鐵 · 燁輝企業（台灣高雄）", "E237578"], ["不鏽鋼板 304", "SUNRISE STEEL · 允強實業 / DAEWOO", "YC-8578722Z13342011-4"], ["門框角鐵", "中鴻鋼鐵（台灣）", "SWTM014755 / 014955"], ["趟閘鎖具", "凱恩帝（江門）· 牌子 LAPKEI", "12,810 組牙花"], ["滾輪連軸承", "凱恩帝 · 蘇州凱諾永晟", "GB/T 297-2015"], ["粉末塗料", "東莞市依倍捷實業", "123μm"], ["錨栓、膠塞", "J.A.M International", "100823PJ1001532"], ["螺絲", "企石雲建螺絲總匯（東莞）", "—"], ["手柄、抓手", "東莞立基金屬製品", "S.S. 304"]], "test": [["2024-10", "主體及拉力測試（開閘力 ≤35N、240Nm 撞擊）", "合格"], ["2024-10", "門鎖測試（BS 5872:1980）", "合格"], ["2024-10", "色板噴鹽測試", "不合格"], ["2025-08", "色板噴鹽測試重做（塗層 123μm）", "合格"]]};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f=n=>n.toLocaleString("en-US");
+const $=id=>document.getElementById(id);
+const tot=D.projects.reduce((a,p)=>a+p[2],0),done=D.projects.reduce((a,p)=>a+p[3],0);
+
+
+$("mini").innerHTML=D.projects.map(p=>{const pc=Math.round(p[3]/p[2]*100);return `<div><span>${esc(p[0])}</span><i><b style="width:${pc}%"></b></i><em>${pc}%</em></div>`}).join("");
+$("kp").innerHTML=[[f(tot),"總套數"],[f(done),"已完成"],[f(tot-done),"未完成"],[Math.round(done/tot*100)+"%","完成度"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
+const SC={"已完成":"var(--acc)","進行中":"var(--acc)","未開始":"var(--line)"};
+$("strip").innerHTML=D.projects.map(p=>`<div style="flex:${p[2]}" title="${esc(p[0])}：${f(p[3])} / ${f(p[2])}"><i style="width:${p[3]/p[2]*100}%"></i></div>`).join("");
+$("lg").innerHTML=D.projects.map(p=>`<span style="--c:${SC[p[6]]}">${esc(p[0])} ${f(p[2])}</span>`).join("");
+$("pt").innerHTML=D.projects.map(p=>`<tr><td>${esc(p[0])}${p[1]?` <span style="color:var(--mut)">${esc(p[1])}</span>`:""}</td><td>${esc(p[5])}</td><td>${esc(p[4])}</td><td class="n">${f(p[2])}</td><td class="n">${f(p[3])}</td><td class="n">${f(p[2]-p[3])}</td><td><span class="st" style="--c:${p[6]==="未開始"?"var(--mut)":SC[p[6]]}">${esc(p[6])}</span></td></tr>`).join("");
+$("pf").innerHTML=`<tr><td>合計</td><td></td><td></td><td class="n">${f(tot)}</td><td class="n">${f(done)}</td><td class="n">${f(tot-done)}</td><td>${Math.round(done/tot*100)}%</td></tr>`;
+$("hq").innerHTML=X.hq.map(x=>`<li>${esc(x)}</li>`).join("");
+$("mtl").innerHTML=D.meitung.map(x=>`<li>${esc(x)}</li>`).join("");
+const RED=["缺項","偏差"];let cat="";
+const cc={};D.todo.forEach(t=>cc[t[0]]=(cc[t[0]]||0)+1);
+$("cats").innerHTML=[["",D.todo.length,"全部"],...Object.entries(cc).map(([k,v])=>[k,v,k])].map(([k,v,l],i)=>`<button aria-pressed="${i===0}" data-k="${esc(k)}"${RED.includes(k)?' style="color:var(--red)"':""}>${esc(l)}<b>${v}</b></button>`).join("");
+$("cats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.k;for(const x of $("cats").children)x.setAttribute("aria-pressed",x===b);todo();});
+function todo(){$("tt").innerHTML=D.todo.map((t,i)=>[t,i]).filter(([t])=>!cat||t[0]===cat).map(([t,i])=>`<tr><td class="n">${i+1}</td><td${RED.includes(t[0])?' style="color:var(--red);font-weight:700"':""}>${esc(t[0])}</td><td>${esc(t[1])}</td><td>${esc(t[2])}</td><td>${esc(t[3])}</td></tr>`).join("");label();}
+$("te").innerHTML=X.test.map(t=>`<li style="--c:${t[2]==="合格"?"var(--acc)":"var(--red)"}"><time>${esc(t[0])}</time>${esc(t[1])}<br><b>${t[2]==="合格"?"✓ ":"✕ "}${esc(t[2])}</b></li>`).join("");
+const sic='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M2 13l10 5 10-5"/></svg>';
+$("su").innerHTML=X.sup.map(s=>`<div>${sic}<b>${esc(s[0])}</b><span>${esc(s[1])}</span><span>${esc(s[2])}</span></div>`).join("");
+function label(){for(const c of document.querySelectorAll(".stack td")){let i=0,p=c;while(p=p.previousElementSibling)i++;const h=c.closest("table").rows[0].cells[i];c.dataset.l=h?h.textContent:"";}}
+const ENC={"s": "4aD3+7OMpqBC5Miu2ItOow==", "i": "Xbnjzeu/Dyxi6m3o", "c": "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"};
+function initFiles(){const fic='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h6l2 2h10v11H3z"/></svg>';
+const tops={};D.files.forEach(x=>{const t=x[0].split(" / ")[0];tops[t]=(tops[t]||0)+1;});let fold="";
+$("fo").innerHTML=[["全部",D.files.length,""],...Object.entries(tops).map(([k,v])=>[k,v,k])].map(([l,v,k],i)=>`<button aria-pressed="${i===0}" data-k="${esc(k)}">${fic}${esc(l)}<small>${v}</small></button>`).join("");
+$("fo").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;fold=b.dataset.k;for(const x of $("fo").children)x.setAttribute("aria-pressed",x===b);draw();});
+const ft=n=>{const m=n.toLowerCase().match(/\.(pdf|docx|xlsx|pptx|rb|skp|html|jpg)/);const e=m?m[1]:(/sheet|總表/i.test(n)?"xlsx":/readme/i.test(n)?"docx":"資料夾");const c=e==="pdf"?"pdf":e==="docx"?"doc":e==="xlsx"?"xls":"";return `<span class="ft ${c}">${esc(e.toUpperCase())}</span>`;};
+function draw(){const k=$("q").value.trim().toLowerCase();const r=D.files.filter(x=>(!fold||x[0].startsWith(fold))&&(!k||x.join(" ").toLowerCase().includes(k)));
+ $("fl").innerHTML=r.map(x=>`<tr><td>${ft(x[1])}<a href="${esc(x[4])}" target="_blank" rel="noopener">${esc(x[1])}</a></td><td>${esc(x[2])}</td><td>${esc(x[0])}</td><td class="n">${esc(x[3])}</td></tr>`).join("")||'<tr><td colspan="4">找不到相符的檔案。</td></tr>';
+ $("qn").textContent=`${r.length} / ${D.files.length}`;label();}
+
+$("q").addEventListener("input",draw);draw();}
+todo();
+
+async function unlock(p){const u=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));const k0=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveKey"]);const k=await crypto.subtle.deriveKey({name:"PBKDF2",salt:u(ENC.s),iterations:250000,hash:"SHA-256"},k0,{name:"AES-GCM",length:256},false,["decrypt"]);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:u(ENC.i)},k,u(ENC.c));D.files=JSON.parse(new TextDecoder().decode(pt));$("lock").hidden=true;$("fbody").hidden=false;initFiles();try{sessionStorage.setItem("gpw",p)}catch(e){}}
+async function tryPw(){$("pwm").textContent="";if(!(window.crypto&&crypto.subtle)){$("pwm").textContent="此瀏覽器唔支援解密";return;}try{await unlock($("pw").value)}catch(err){$("pwm").textContent="密碼錯誤";$("pw").select();}}
+$("pwb").addEventListener("click",tryPw);$("pw").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();tryPw();}});
+try{const sp=sessionStorage.getItem("gpw");if(sp)unlock(sp).catch(()=>{})}catch(e){}
+
+function openHash(){const d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true;}
+addEventListener("hashchange",openHash);openHash();
+
+}</script></body></html>
